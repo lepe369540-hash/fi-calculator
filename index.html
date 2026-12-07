@@ -7,7 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
 :root{
-  --navy:#0f172a;--navy2:#1e293b;--gold:#d97706;--gold2:#f59e0b;
+  --navy:#0f172a;--gold:#d97706;--gold2:#f59e0b;
   --green:#059669;--blue:#2563eb;--purple:#7c3aed;--red:#dc2626;
   --bg:#f1f5f9;--card:#ffffff;--border:#e2e8f0;
   --t1:#0f172a;--t2:#475569;--t3:#94a3b8;--r:14px;
@@ -25,7 +25,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang TC','Micr
 .sdot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .3s;}
 .sdot.on{background:#fbbf24;width:22px;border-radius:5px;}
 
-.wrap{max-width:680px;margin:0 auto;padding:1.75rem 1.25rem 3rem;}
+.wrap{max-width:700px;margin:0 auto;padding:1.75rem 1.25rem 3rem;}
 
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem;margin-bottom:.9rem;}
 .ctitle{font-size:.72rem;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.09em;margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem;}
@@ -49,9 +49,10 @@ input[type=number]:focus{outline:none;border-color:var(--gold);background:#fff;}
 input[type=range]{flex:1;accent-color:var(--gold);cursor:pointer;}
 .sl-labs{display:flex;justify-content:space-between;font-size:.7rem;color:var(--t3);margin-top:.25rem;}
 
-.ev-row{display:flex;align-items:center;gap:.7rem;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:10px;background:#f8fafc;margin-bottom:.6rem;transition:border-color .2s,background .2s;}
+/* Event rows */
+.ev-row{display:flex;align-items:center;gap:.6rem;padding:.7rem .9rem;border:1.5px solid var(--border);border-radius:10px;background:#f8fafc;margin-bottom:.6rem;transition:border-color .2s,background .2s;flex-wrap:wrap;}
 .ev-row.on{border-color:var(--gold);background:#fffbeb;}
-.ev-left{display:flex;align-items:center;gap:.65rem;cursor:pointer;flex:1;min-width:0;user-select:none;}
+.ev-left{display:flex;align-items:center;gap:.6rem;cursor:pointer;flex:1;min-width:120px;user-select:none;}
 .ev-box{width:20px;height:20px;border:2px solid var(--border);border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;}
 .ev-row.on .ev-box{background:var(--gold);border-color:var(--gold);}
 .ev-ck{color:white;font-size:.72rem;font-weight:700;display:none;}
@@ -59,24 +60,52 @@ input[type=range]{flex:1;accent-color:var(--gold);cursor:pointer;}
 .ev-name{font-weight:600;font-size:.88rem;color:var(--t1);white-space:nowrap;}
 .ev-name-inp{border:none;background:transparent;font-weight:600;font-size:.88rem;color:var(--t1);outline:none;width:100%;min-width:70px;cursor:text;}
 .ev-name-inp::placeholder{color:var(--t3);font-weight:400;}
-.ev-right{display:flex;align-items:center;gap:.4rem;flex-shrink:0;}
-.ev-inp{position:relative;width:76px;}
-.ev-inp input{width:100%;padding:.42rem .5rem;padding-right:1.8rem;font-size:.88rem;border:1.5px solid var(--border);border-radius:7px;background:#fff;color:var(--t1);-moz-appearance:textfield;}
+.ev-right{display:flex;align-items:center;gap:.35rem;flex-shrink:0;flex-wrap:wrap;}
+.ev-inp{position:relative;}
+.ev-inp.w80{width:72px;}
+.ev-inp.w60{width:56px;}
+.ev-inp input{width:100%;padding:.4rem .45rem;padding-right:1.7rem;font-size:.85rem;border:1.5px solid var(--border);border-radius:7px;background:#fff;color:var(--t1);-moz-appearance:textfield;}
 .ev-inp input::-webkit-inner-spin-button,.ev-inp input::-webkit-outer-spin-button{-webkit-appearance:none;}
 .ev-inp input:focus{outline:none;border-color:var(--gold);}
 .ev-row:not(.on) .ev-inp input{opacity:.38;pointer-events:none;}
+.ev-row:not(.on) .type-tog{opacity:.38;pointer-events:none;}
 .ev-unit{font-size:.7rem;color:var(--t3);white-space:nowrap;}
-.ev-inp .un{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);font-size:.7rem;color:var(--t3);pointer-events:none;}
-.btn-rm{background:none;border:none;color:var(--t3);font-size:1.1rem;cursor:pointer;padding:.1rem .3rem;border-radius:5px;transition:all .2s;line-height:1;}
+.ev-inp .un{position:absolute;right:.38rem;top:50%;transform:translateY(-50%);font-size:.68rem;color:var(--t3);pointer-events:none;}
+.btn-rm{background:none;border:none;color:var(--t3);font-size:1.05rem;cursor:pointer;padding:.1rem .28rem;border-radius:5px;transition:all .2s;line-height:1;flex-shrink:0;}
 .btn-rm:hover{color:#dc2626;background:#fee2e2;}
+
+/* Type toggle */
+.type-tog{display:flex;border:1.5px solid var(--border);border-radius:7px;overflow:hidden;flex-shrink:0;}
+.tt-btn{padding:.3rem .55rem;font-size:.73rem;font-weight:600;background:#fff;border:none;cursor:pointer;color:var(--t3);transition:all .15s;white-space:nowrap;}
+.tt-btn.on{background:var(--gold);color:#fff;}
+
 .btn-add-ev{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;padding:.65rem 1rem;border:1.5px dashed #cbd5e1;border-radius:10px;background:transparent;color:var(--t3);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;margin-top:.2rem;}
 .btn-add-ev:hover{border-color:var(--gold);color:var(--gold);background:#fffbeb;}
 
+/* Insurance */
+.ins-row{display:flex;align-items:center;gap:.7rem;padding:.7rem .9rem;border:1.5px solid var(--border);border-radius:10px;background:#f8fafc;margin-bottom:.55rem;cursor:pointer;transition:all .2s;user-select:none;}
+.ins-row.on{border-color:var(--green);background:#f0fdf4;}
+.ins-row.on .ev-box{background:var(--green);border-color:var(--green);}
+.ins-row.on .ins-name{color:var(--green);}
+.ins-info{flex:1;min-width:0;}
+.ins-name{font-weight:600;font-size:.87rem;color:var(--t1);display:flex;align-items:center;gap:.35rem;}
+.ins-icon{font-size:1rem;flex-shrink:0;}
+.ins-desc{font-size:.73rem;color:var(--t3);margin-top:.08rem;}
+.ins-rec{font-size:.72rem;color:var(--t2);background:#f1f5f9;border-radius:6px;padding:.25rem .5rem;white-space:nowrap;flex-shrink:0;text-align:right;max-width:140px;}
+.ins-row.on .ins-rec{background:#dcfce7;color:#15803d;}
+.ins-summary{margin-top:.85rem;padding:.85rem 1rem;border-radius:10px;font-size:.85rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+.ins-summary.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;}
+.ins-summary.warn{background:#fffbeb;border:1px solid #fde68a;color:#78350f;}
+.ins-summary.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;}
+.ins-gap{font-size:.72rem;color:#dc2626;}
+
+/* CTA */
 .btn-cta{width:100%;padding:.95rem;background:linear-gradient(135deg,#c05621,#d97706,#f59e0b);color:#fff;border:none;border-radius:11px;font-size:1.02rem;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 16px rgba(217,119,6,.28);margin-top:.4rem;letter-spacing:.02em;}
 .btn-cta:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(217,119,6,.38);}
 .btn-cta:active{transform:translateY(0);}
 .note{font-size:.72rem;color:var(--t3);text-align:center;margin-top:.65rem;}
 
+/* Results */
 .r-hero{text-align:center;padding:1.9rem 1.5rem 1.75rem;background:linear-gradient(135deg,#0f172a 0%,#1a3358 100%);color:#fff;border-radius:var(--r);margin-bottom:.9rem;position:relative;overflow:hidden;}
 .r-hero::before{content:'';position:absolute;width:280px;height:280px;background:radial-gradient(circle,rgba(217,119,6,.12) 0%,transparent 70%);top:-80px;right:-40px;border-radius:50%;pointer-events:none;}
 .r-lbl{font-size:.78rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4rem;}
@@ -110,6 +139,14 @@ input[type=range]{flex:1;accent-color:var(--gold);cursor:pointer;}
 .ll{width:15px;height:3px;border-radius:2px;}
 .ld{width:15px;height:0;border-top:2px dashed #d97706;}
 
+/* Result insurance card */
+.r-ins-card{background:#fff;border:1px solid var(--border);border-radius:11px;padding:1.15rem;margin-bottom:.9rem;}
+.r-ins-ttl{font-size:.82rem;font-weight:600;color:var(--t2);margin-bottom:.85rem;}
+.r-ins-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;}
+.r-ins-item{display:flex;align-items:center;gap:.45rem;font-size:.78rem;padding:.4rem .6rem;border-radius:7px;}
+.r-ins-item.have{background:#f0fdf4;color:#15803d;}
+.r-ins-item.miss{background:#fef2f2;color:#991b1b;}
+
 .insight{background:#fffbeb;border:1px solid #fde68a;border-radius:11px;padding:1.05rem 1.15rem;margin-bottom:.9rem;font-size:.86rem;color:#78350f;line-height:1.75;}
 .insight strong{color:#92400e;}
 
@@ -122,12 +159,13 @@ input[type=range]{flex:1;accent-color:var(--gold);cursor:pointer;}
 
 .step{display:none;}
 .step.on{display:block;}
-
 footer{text-align:center;padding:1.5rem 1rem;font-size:.72rem;color:var(--t3);}
 
 @media(max-width:460px){
   .row2{grid-template-columns:1fr;}
   .kpi-grid{grid-template-columns:1fr 1fr;}
+  .r-ins-grid{grid-template-columns:1fr;}
+  .ins-rec{display:none;}
 }
 </style>
 </head>
@@ -144,7 +182,6 @@ footer{text-align:center;padding:1.5rem 1rem;font-size:.72rem;color:var(--t3);}
 </div>
 
 <div class="wrap">
-
 <div class="step on" id="s1">
 
   <div class="card">
@@ -190,7 +227,7 @@ footer{text-align:center;padding:1.5rem 1rem;font-size:.72rem;color:var(--t3);}
   </div>
 
   <div class="card">
-    <div class="ctitle">預計人生大事<span class="ihint" style="font-size:.7rem">選填，可自訂金額，自動計入財務影響</span></div>
+    <div class="ctitle">預計人生大事<span class="ihint" style="font-size:.7rem">選填，可自訂金額與頻率</span></div>
 
     <div class="ev-row" id="er-marry">
       <div class="ev-left" onclick="toggleEv('marry')">
@@ -198,7 +235,7 @@ footer{text-align:center;padding:1.5rem 1rem;font-size:.72rem;color:var(--t3);}
         <span class="ev-name">💍 結婚</span>
       </div>
       <div class="ev-right">
-        <div class="ev-inp"><input type="number" id="ea-marry" value="100" min="0" step="10"><span class="un">萬</span></div>
+        <div class="ev-inp w80"><input type="number" id="ea-marry" value="100" min="0" step="10"><span class="un">萬</span></div>
         <span class="ev-unit">（一次性）</span>
       </div>
     </div>
@@ -209,7 +246,7 @@ footer{text-align:center;padding:1.5rem 1rem;font-size:.72rem;color:var(--t3);}
         <span class="ev-name">👶 生小孩</span>
       </div>
       <div class="ev-right">
-        <div class="ev-inp"><input type="number" id="ea-child" value="25" min="0" step="5"><span class="un">萬</span></div>
+        <div class="ev-inp w80"><input type="number" id="ea-child" value="25" min="0" step="5"><span class="un">萬</span></div>
         <span class="ev-unit">/年 × 20 年</span>
       </div>
     </div>
@@ -220,13 +257,20 @@ footer{text-align:center;padding:1.5rem 1rem;font-size:.72rem;color:var(--t3);}
         <span class="ev-name">🏠 買房</span>
       </div>
       <div class="ev-right">
-        <div class="ev-inp"><input type="number" id="ea-house" value="300" min="0" step="50"><span class="un">萬</span></div>
+        <div class="ev-inp w80"><input type="number" id="ea-house" value="300" min="0" step="50"><span class="un">萬</span></div>
         <span class="ev-unit">（頭期款）</span>
       </div>
     </div>
 
     <div id="custom-evs"></div>
     <button class="btn-add-ev" onclick="addCustomEv()">＋ 新增其他大事</button>
+  </div>
+
+  <!-- Insurance Checklist -->
+  <div class="card">
+    <div class="ctitle">保險保障清單<span class="ihint" style="font-size:.7rem">財務自由的風險防護網，勾選已有的保險</span></div>
+    <div id="ins-list"></div>
+    <div class="ins-summary" id="ins-summary"></div>
   </div>
 
   <button class="btn-cta" onclick="calc()">計算我的財務自由路線圖 →</button>
@@ -243,33 +287,14 @@ footer{text-align:center;padding:1.5rem 1rem;font-size:.72rem;color:var(--t3);}
   </div>
 
   <div class="kpi-grid">
-    <div class="kc g">
-      <div class="kl">FI 目標金額</div>
-      <div class="kv" id="r-target">--</div>
-      <div class="ks">4% 法則（今日幣值）</div>
-    </div>
-    <div class="kc gr">
-      <div class="kl">目前進度</div>
-      <div class="kv" id="r-pct">--%</div>
-      <div class="ks">資產 ÷ FI 目標</div>
-    </div>
-    <div class="kc b">
-      <div class="kl">月儲蓄率</div>
-      <div class="kv" id="r-srate">--%</div>
-      <div class="ks" id="r-samt">月存 --</div>
-    </div>
-    <div class="kc p">
-      <div class="kl">距 FI 還差</div>
-      <div class="kv" id="r-left">-- 年</div>
-      <div class="ks" id="r-gap">缺口 --</div>
-    </div>
+    <div class="kc g"><div class="kl">FI 目標金額</div><div class="kv" id="r-target">--</div><div class="ks">4% 法則（今日幣值）</div></div>
+    <div class="kc gr"><div class="kl">目前進度</div><div class="kv" id="r-pct">--%</div><div class="ks">資產 ÷ FI 目標</div></div>
+    <div class="kc b"><div class="kl">月儲蓄率</div><div class="kv" id="r-srate">--%</div><div class="ks" id="r-samt">月存 --</div></div>
+    <div class="kc p"><div class="kl">距 FI 還差</div><div class="kv" id="r-left">-- 年</div><div class="ks" id="r-gap">缺口 --</div></div>
   </div>
 
   <div class="prog-card">
-    <div class="prog-hdr">
-      <span class="prog-ttl">財務自由進度</span>
-      <span class="prog-pct" id="r-pct2">--%</span>
-    </div>
+    <div class="prog-hdr"><span class="prog-ttl">財務自由進度</span><span class="prog-pct" id="r-pct2">--%</span></div>
     <div class="pb-bg"><div class="pb-fill" id="r-pb" style="width:0%"></div></div>
   </div>
 
@@ -282,17 +307,20 @@ footer{text-align:center;padding:1.5rem 1rem;font-size:.72rem;color:var(--t3);}
     </div>
   </div>
 
+  <div class="r-ins-card">
+    <div class="r-ins-ttl">🛡️ 保險保障摘要</div>
+    <div class="r-ins-grid" id="r-ins-grid"></div>
+  </div>
+
   <div class="insight" id="r-insight"></div>
 
   <div class="act-row">
     <button class="btn-back" onclick="goBack()">← 修改數字</button>
     <button class="btn-share" id="btn-share" onclick="share()">🔗 複製分享連結</button>
   </div>
-
   <p class="note">本計算器僅供參考，不構成投資建議。實際結果因市場波動、收入變化等因素而有差異。</p>
 
 </div>
-
 </div>
 
 <footer>財務自由計算器 · 採用 4% 法則 · 通膨率預設 2%</footer>
@@ -303,89 +331,153 @@ let chartInst = null;
 const presets = {marry:false, child:false, house:false};
 let customEvs = [], nextId = 0;
 
+// ── Insurance data ──
+const INS_LIST = [
+  {id:'life',     icon:'🛡️', name:'定期壽險',      desc:'身故或全殘，保護家人生計',         rec:'建議：年收入 × 10 倍', critical:true},
+  {id:'accident', icon:'🚑', name:'意外險',         desc:'意外身故、失能、醫療補償',          rec:'建議：200–500 萬',    critical:true},
+  {id:'medical',  icon:'🏥', name:'實支實付醫療險', desc:'住院手術雜費，補健保不足',          rec:'建議：雜費 5–10 萬/次',critical:true},
+  {id:'critical', icon:'💊', name:'重大傷病險',     desc:'取得重傷卡即一次給付',             rec:'建議：200 萬以上',    critical:true},
+  {id:'disable',  icon:'♿', name:'失能扶助險',     desc:'失能時每月給付，補償收入損失',      rec:'建議：月薪 60–80%',  critical:true},
+  {id:'cancer',   icon:'🎗️', name:'癌症一次給付',  desc:'確診癌症直接理賠，支應治療費用',    rec:'建議：100 萬以上',    critical:false},
+  {id:'ltc',      icon:'🧓', name:'長照險',         desc:'長期照護每月給付，減輕家人負擔',    rec:'建議：月給付 3–5 萬', critical:false},
+];
+const insHave = {};
+INS_LIST.forEach(i => insHave[i.id] = false);
+
+function toggleIns(id){
+  insHave[id] = !insHave[id];
+  renderIns();
+}
+
+function renderIns(){
+  document.getElementById('ins-list').innerHTML = INS_LIST.map(ins=>`
+    <div class="ins-row ${insHave[ins.id]?'on':''}" onclick="toggleIns('${ins.id}')">
+      <div class="ev-box"><span class="ev-ck">✓</span></div>
+      <span class="ins-icon">${ins.icon}</span>
+      <div class="ins-info">
+        <div class="ins-name">${ins.name}${ins.critical?'':' <span style="font-size:.68rem;color:#94a3b8;font-weight:400">選配</span>'}</div>
+        <div class="ins-desc">${ins.desc}</div>
+      </div>
+      <div class="ins-rec">${ins.rec}</div>
+    </div>
+  `).join('');
+
+  const have = INS_LIST.filter(i=>insHave[i.id]).length;
+  const missCritical = INS_LIST.filter(i=>i.critical && !insHave[i.id]);
+  const sum = document.getElementById('ins-summary');
+  if(have === INS_LIST.length){
+    sum.className='ins-summary ok';
+    sum.innerHTML=`✅ 恭喜！共 ${INS_LIST.length} 項保障全部到位，財務防護網完整。`;
+  } else if(missCritical.length === 0){
+    sum.className='ins-summary ok';
+    sum.innerHTML=`✅ 關鍵保障（5項）已到位！已有 ${have}/${INS_LIST.length} 項，可考慮補強選配項目。`;
+  } else if(missCritical.length <= 2){
+    sum.className='ins-summary warn';
+    sum.innerHTML=`⚠️ 已有 ${have}/${INS_LIST.length} 項．缺少關鍵保障：<strong>${missCritical.map(m=>m.name).join('、')}</strong>，建議盡快補足。`;
+  } else {
+    sum.className='ins-summary bad';
+    sum.innerHTML=`🚨 保障嚴重不足（${have}/${INS_LIST.length}）．缺少：<strong>${missCritical.map(m=>m.name).join('、')}</strong>。一旦發生意外，FI 計畫將受重大衝擊。`;
+  }
+}
+
+// ── Custom events ──
 function toggleEv(key){
-  presets[key] = !presets[key];
-  document.getElementById('er-'+key).classList.toggle('on', presets[key]);
+  presets[key]=!presets[key];
+  document.getElementById('er-'+key).classList.toggle('on',presets[key]);
 }
 
 function addCustomEv(){
-  const id = nextId++;
-  customEvs.push({id, name:'', amount:50, active:true});
+  const id=nextId++;
+  customEvs.push({id,name:'',amount:50,active:true,type:'once',years:10});
   renderCustomEvs();
 }
 
 function rmCEv(id){
-  customEvs = customEvs.filter(e => e.id !== id);
+  customEvs=customEvs.filter(e=>e.id!==id);
   renderCustomEvs();
 }
 
 function toggleCEv(id){
-  const ev = customEvs.find(e => e.id === id);
-  if(!ev) return;
-  ev.active = !ev.active;
-  document.getElementById('cev-'+id).classList.toggle('on', ev.active);
+  const ev=customEvs.find(e=>e.id===id); if(!ev) return;
+  ev.active=!ev.active;
+  document.getElementById('cev-'+id).classList.toggle('on',ev.active);
 }
 
-function updateCEvName(id, val){ const ev=customEvs.find(e=>e.id===id); if(ev) ev.name=val; }
-function updateCEvAmt(id, val){ const ev=customEvs.find(e=>e.id===id); if(ev) ev.amount=parseFloat(val)||0; }
+function setCEvType(id,type){
+  const ev=customEvs.find(e=>e.id===id); if(!ev) return;
+  ev.type=type;
+  renderCustomEvs();
+}
+
+function updateCEvName(id,val){const ev=customEvs.find(e=>e.id===id);if(ev)ev.name=val;}
+function updateCEvAmt(id,val){const ev=customEvs.find(e=>e.id===id);if(ev)ev.amount=parseFloat(val)||0;}
+function updateCEvYrs(id,val){const ev=customEvs.find(e=>e.id===id);if(ev)ev.years=parseInt(val)||1;}
 
 function renderCustomEvs(){
-  document.getElementById('custom-evs').innerHTML = customEvs.map(ev=>`
+  document.getElementById('custom-evs').innerHTML=customEvs.map(ev=>`
     <div class="ev-row${ev.active?' on':''}" id="cev-${ev.id}">
       <div class="ev-left" onclick="toggleCEv(${ev.id})">
         <div class="ev-box"><span class="ev-ck">✓</span></div>
-        <input type="text" class="ev-name-inp" value="${ev.name||''}" placeholder="大事名稱（例：換車、出國進修）"
+        <input type="text" class="ev-name-inp" value="${ev.name||''}" placeholder="大事名稱（例：換車）"
           onclick="event.stopPropagation()" oninput="updateCEvName(${ev.id},this.value)">
       </div>
       <div class="ev-right">
-        <div class="ev-inp"><input type="number" value="${ev.amount}" min="0" step="10" oninput="updateCEvAmt(${ev.id},this.value)"><span class="un">萬</span></div>
-        <span class="ev-unit">（一次性）</span>
+        <div class="ev-inp w80"><input type="number" value="${ev.amount}" min="0" step="10" oninput="updateCEvAmt(${ev.id},this.value)"><span class="un">萬</span></div>
+        <div class="type-tog">
+          <button class="tt-btn${ev.type==='once'?' on':''}" onclick="event.stopPropagation();setCEvType(${ev.id},'once')">一次性</button>
+          <button class="tt-btn${ev.type==='annual'?' on':''}" onclick="event.stopPropagation();setCEvType(${ev.id},'annual')">每年</button>
+        </div>
+        ${ev.type==='annual'?`<div class="ev-inp w60"><input type="number" value="${ev.years}" min="1" max="40" oninput="updateCEvYrs(${ev.id},this.value)"><span class="un">年</span></div>`:''}
         <button class="btn-rm" onclick="rmCEv(${ev.id})" title="刪除">×</button>
       </div>
     </div>`).join('');
 }
 
-document.getElementById('sl').addEventListener('input', function(){
-  document.getElementById('sv').textContent = this.value;
+document.getElementById('sl').addEventListener('input',function(){
+  document.getElementById('sv').textContent=this.value;
 });
 
-function gv(id){ return parseFloat(document.getElementById(id).value)||0; }
-function gi(id){ return parseInt(document.getElementById(id).value)||0; }
+function gv(id){return parseFloat(document.getElementById(id).value)||0;}
+function gi(id){return parseInt(document.getElementById(id).value)||0;}
 
-function simAssets(age, assetsWan, annSalary, annExpense, rate, opts){
-  const {marry,child,house,marryAmt,childAmt,houseAmt,cevs} = opts;
-  let a = assetsWan*10000;
-  const rows = [];
-  for(let yr=0; yr<=Math.min(50,80-age); yr++){
-    const inv = a*rate;
-    let ot = 0;
-    if(marry && yr===2) ot += marryAmt*10000;
-    if(child && yr>=5 && yr<25) ot += childAmt*10000;
-    if(house && yr===6) ot += houseAmt*10000;
-    if(house && yr>=6 && yr<36) ot += 420000;
-    if(yr===1) for(const c of cevs) if(c.active) ot += c.amount*10000;
-    a = Math.max(0, a+inv+(annSalary-annExpense)-ot);
-    rows.push({age:age+yr, assets:Math.round(a)});
+function simAssets(age,assetsWan,annSalary,annExpense,rate,opts){
+  const{marry,child,house,marryAmt,childAmt,houseAmt,cevs}=opts;
+  let a=assetsWan*10000;
+  const rows=[];
+  for(let yr=0;yr<=Math.min(50,80-age);yr++){
+    const inv=a*rate;
+    let ot=0;
+    if(marry&&yr===2) ot+=marryAmt*10000;
+    if(child&&yr>=5&&yr<25) ot+=childAmt*10000;
+    if(house&&yr===6) ot+=houseAmt*10000;
+    if(house&&yr>=6&&yr<36) ot+=420000;
+    for(const c of cevs){
+      if(!c.active) continue;
+      if(c.type==='once'&&yr===1) ot+=c.amount*10000;
+      if(c.type==='annual'&&yr>=1&&yr<=c.years) ot+=c.amount*10000;
+    }
+    a=Math.max(0,a+inv+(annSalary-annExpense)-ot);
+    rows.push({age:age+yr,assets:Math.round(a)});
   }
   return rows;
 }
 
 function calc(){
-  const age=gi('i-age')||30, assets=gv('i-assets'), salary=gi('i-salary'), expense=gi('i-expense');
-  const rate=gv('sl')/100, rexp=gi('i-rexp')||expense;
-  const marryAmt=gv('ea-marry')||100, childAmt=gv('ea-child')||25, houseAmt=gv('ea-house')||300;
-  const annSal=salary*12, annExp=expense*12, fiToday=rexp*12*25;
+  const age=gi('i-age')||30,assets=gv('i-assets'),salary=gi('i-salary'),expense=gi('i-expense');
+  const rate=gv('sl')/100,rexp=gi('i-rexp')||expense;
+  const marryAmt=gv('ea-marry')||100,childAmt=gv('ea-child')||25,houseAmt=gv('ea-house')||300;
+  const annSal=salary*12,annExp=expense*12,fiToday=rexp*12*25;
 
   const opts={marry:presets.marry,child:presets.child,house:presets.house,marryAmt,childAmt,houseAmt,cevs:customEvs};
-  const rows = simAssets(age,assets,annSal,annExp,rate,opts);
-  const thresholds = rows.map((_,i)=>Math.round(fiToday*Math.pow(1+INF,i)));
+  const rows=simAssets(age,assets,annSal,annExp,rate,opts);
+  const thresholds=rows.map((_,i)=>Math.round(fiToday*Math.pow(1+INF,i)));
 
   let fiAge=null;
   for(let i=0;i<rows.length;i++) if(rows[i].assets>=thresholds[i]){fiAge=rows[i].age;break;}
 
   const pct=Math.min(99.9,assets*10000/fiToday*100);
   const srate=annSal>0?Math.max(0,(annSal-annExp)/annSal*100):0;
-  const msave=Math.max(0,salary-expense), gap=Math.max(0,fiToday-assets*10000);
+  const msave=Math.max(0,salary-expense),gap=Math.max(0,fiToday-assets*10000);
   const yLeft=fiAge?fiAge-age:null;
 
   document.getElementById('r-age').textContent=fiAge||'65+';
@@ -398,14 +490,23 @@ function calc(){
   document.getElementById('r-gap').textContent='缺口 '+Math.round(gap/10000)+'萬';
   setTimeout(()=>{document.getElementById('r-pb').style.width=Math.min(pct,100)+'%';},200);
 
+  // Insurance result
+  document.getElementById('r-ins-grid').innerHTML=INS_LIST.map(ins=>`
+    <div class="r-ins-item ${insHave[ins.id]?'have':'miss'}">
+      ${ins.icon} ${ins.name} ${insHave[ins.id]?'✓':'✗'}
+    </div>`).join('');
+
   let ins='';
+  const missCrit=INS_LIST.filter(i=>i.critical&&!insHave[i.id]);
+  if(missCrit.length>0) ins=`⚠️ 保險缺口提醒：<strong>${missCrit.map(m=>m.name).join('、')}</strong> 尚未規劃，建議優先補足，避免意外拖垮 FI 計畫。<br>`;
+
   if(!fiAge){
-    ins=`📊 以目前儲蓄率 <strong>${srate.toFixed(0)}%</strong>，資產成長速度不足以在 65 歲前達到財務自由。`;
+    ins+=`📊 以目前儲蓄率 <strong>${srate.toFixed(0)}%</strong>，資產成長速度不足以在 65 歲前達到財務自由。`;
     ins+=srate<20?'建議將儲蓄率提升至 30% 以上，或從定存轉向指數型 ETF，讓錢替你工作。':'可以考慮提升投資報酬率，例如：指數型 ETF 長期年化報酬約 7–9%。';
   } else {
-    if(yLeft<=15) ins=`🌟 <strong>非常優秀！</strong>你的儲蓄率和資產基礎讓你只需 ${yLeft} 年就能達到財務自由。`;
-    else if(yLeft<=25) ins=`👍 <strong>良好的起步！</strong>持續維持目前的儲蓄紀律，${yLeft} 年後就能達到財務自由。`;
-    else ins=`💪 <strong>有進步空間。</strong>提升儲蓄率或投資報酬率，FI 時間可提前數年。`;
+    if(yLeft<=15) ins+=`🌟 <strong>非常優秀！</strong>你的儲蓄率和資產基礎讓你只需 ${yLeft} 年就能達到財務自由。`;
+    else if(yLeft<=25) ins+=`👍 <strong>良好的起步！</strong>持續維持目前的儲蓄紀律，${yLeft} 年後就能達到財務自由。`;
+    else ins+=`💪 <strong>有進步空間。</strong>提升儲蓄率或投資報酬率，FI 時間可提前數年。`;
     ins+=`　目前儲蓄率 <strong>${srate.toFixed(0)}%</strong>，FI 目標 <strong>${Math.round(fiToday/10000)}萬</strong>（今日幣值）。`;
   }
   document.getElementById('r-insight').innerHTML=ins;
@@ -452,11 +553,12 @@ function share(){
     e:document.getElementById('i-expense').value,
     r:document.getElementById('sl').value,
     x:document.getElementById('i-rexp').value,
-    pm:presets.marry?1:0, pc:presets.child?1:0, ph:presets.house?1:0,
+    pm:presets.marry?1:0,pc:presets.child?1:0,ph:presets.house?1:0,
     ma:document.getElementById('ea-marry').value,
     ca:document.getElementById('ea-child').value,
     ha:document.getElementById('ea-house').value,
-    cv:customEvs.map(e=>({n:e.name,a:e.amount,v:e.active?1:0})),
+    cv:customEvs.map(e=>({n:e.name,a:e.amount,v:e.active?1:0,t:e.type,y:e.years})),
+    ih:Object.entries(insHave).filter(([,v])=>v).map(([k])=>k),
   };
   const hash=btoa(JSON.stringify(d));
   const url=location.href.split('#')[0]+'#'+hash;
@@ -465,35 +567,40 @@ function share(){
     const btn=document.getElementById('btn-share');
     btn.textContent='✓ 連結已複製！';btn.classList.add('ok');
     setTimeout(()=>{btn.textContent='🔗 複製分享連結';btn.classList.remove('ok');},2500);
-  } catch(e){ prompt('複製此連結：',url); }
+  }catch(e){prompt('複製此連結：',url);}
 }
 
 function loadHash(){
   try{
-    const h=location.hash.slice(1); if(!h) return;
+    const h=location.hash.slice(1);if(!h)return;
     const d=JSON.parse(atob(h));
-    if(d.a) document.getElementById('i-age').value=d.a;
-    if(d.w) document.getElementById('i-assets').value=d.w;
-    if(d.s) document.getElementById('i-salary').value=d.s;
-    if(d.e) document.getElementById('i-expense').value=d.e;
+    if(d.a)document.getElementById('i-age').value=d.a;
+    if(d.w)document.getElementById('i-assets').value=d.w;
+    if(d.s)document.getElementById('i-salary').value=d.s;
+    if(d.e)document.getElementById('i-expense').value=d.e;
     if(d.r){document.getElementById('sl').value=d.r;document.getElementById('sv').textContent=d.r;}
-    if(d.x) document.getElementById('i-rexp').value=d.x;
-    if(d.ma) document.getElementById('ea-marry').value=d.ma;
-    if(d.ca) document.getElementById('ea-child').value=d.ca;
-    if(d.ha) document.getElementById('ea-house').value=d.ha;
+    if(d.x)document.getElementById('i-rexp').value=d.x;
+    if(d.ma)document.getElementById('ea-marry').value=d.ma;
+    if(d.ca)document.getElementById('ea-child').value=d.ca;
+    if(d.ha)document.getElementById('ea-house').value=d.ha;
     if(d.pm){presets.marry=true;document.getElementById('er-marry').classList.add('on');}
     if(d.pc){presets.child=true;document.getElementById('er-child').classList.add('on');}
     if(d.ph){presets.house=true;document.getElementById('er-house').classList.add('on');}
     if(d.cv&&Array.isArray(d.cv)){
-      d.cv.forEach(c=>{customEvs.push({id:nextId++,name:c.n||'',amount:c.a||50,active:!!c.v});});
+      d.cv.forEach(c=>{customEvs.push({id:nextId++,name:c.n||'',amount:c.a||50,active:!!c.v,type:c.t||'once',years:c.y||10});});
       renderCustomEvs();
     }
+    if(d.ih&&Array.isArray(d.ih)){
+      d.ih.forEach(id=>{insHave[id]=true;});
+      renderIns();
+    }
     calc();
-  } catch(e){}
+  }catch(e){}
 }
 
-window.addEventListener('load', loadHash);
+// Init
+renderIns();
+window.addEventListener('load',loadHash);
 </script>
-
 </body>
 </html>
